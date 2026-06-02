@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Button from "@/common/button/button";
 import QuantityStepper from "@/common/fields/quantityStepper";
 import type { CartLineItem } from "@/types/cart";
-import { formatEuro } from "@/utils/formatEuro";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
 
 export type CartLineRowProps = {
   line: CartLineItem;
@@ -13,6 +13,7 @@ export type CartLineRowProps = {
 };
 
 export default function CartLineRow({ line, busy, onIncrement, onDecrement, onRemove }: CartLineRowProps) {
+  const formatPrice = useFormatPrice();
   const lineLabel = `${line.sauce_name} (${line.volume})`;
   return (
     <li className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -25,8 +26,8 @@ export default function CartLineRow({ line, busy, onIncrement, onDecrement, onRe
         <span className="min-w-0 flex-1">
           <span className="text-body font-medium text-primary hover:text-primary-hover">{line.sauce_name}</span>
           <p className="text-caption mt-1 text-muted">
-            {line.volume} · {formatEuro(line.unit_price)} × {line.quantity} ·{" "}
-            <span className="font-medium text-foreground">{formatEuro(line.line_total)}</span>
+            {line.volume} · {formatPrice(line.unit_price)} × {line.quantity} ·{" "}
+            <span className="font-medium text-foreground">{formatPrice(line.line_total)}</span>
           </p>
         </span>
       </Link>

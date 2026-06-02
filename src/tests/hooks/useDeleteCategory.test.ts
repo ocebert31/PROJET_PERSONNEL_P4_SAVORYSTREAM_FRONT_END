@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 import { useDeleteCategory } from "../../hooks/useDeleteCategory";
-import { deleteAdminCategory } from "../../services/sauces/category/categoryService";
-import { ApiError } from "../../services/apiRequest/apiError";
+import { deleteAdminCategory } from "../../services/api/sauces/category/categoryService";
+import { ApiError } from "../../services/api/apiRequest/apiError";
 
-vi.mock("../../services/sauces/category/categoryService", () => ({
+vi.mock("../../services/api/sauces/category/categoryService", () => ({
   deleteAdminCategory: vi.fn(),
 }));
 

@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { useCart } from "@/context/cartContext";
 import { useToast } from "@/hooks/useToast";
 import type { CartLineItem } from "@/types/cart";
-import { toErrorMessage } from "@/utils/errorMessage";
+import { toErrorMessage } from "@/errors/toErrorMessage";
 
 const CLEAR_CART_SUCCESS = "Panier vidé.";
 

@@ -7,13 +7,22 @@ import {
   useSauceDetailQuery,
   useSaucePurchaseSelection,
 } from "../../hooks/useSauceDetail";
-import { ApiError } from "../../services/apiRequest/apiError";
+import { ApiError } from "../../services/api/apiRequest/apiError";
 import type { Sauce, SauceApiSerialized } from "../../types/sauce";
-import { fetchSauce } from "../../services/sauces/sauceService";
-import { toErrorMessage } from "../../utils/errorMessage";
+import { fetchSauce } from "../../services/api/sauces/sauceService";
+import { toErrorMessage } from "../../errors/toErrorMessage";
 
-vi.mock("../../services/sauces/sauceService", () => ({
+vi.mock("../../services/api/sauces/sauceService", () => ({
   fetchSauce: vi.fn(),
+}));
+
+import { getStableStorefrontHeaders } from "../helpers/mockMarket";
+
+vi.mock("../../context/marketContext", () => ({
+  useMarket: () => ({
+    acceptLanguage: "fr-FR",
+    getStorefrontHeaders: getStableStorefrontHeaders,
+  }),
 }));
 
 const FETCH_SAUCE_MOCK = vi.mocked(fetchSauce);
@@ -123,7 +132,7 @@ describe("isBlankSauceId", () => {
 });
 
 describe("defaultConditioningId", () => {
-  it("should return the id with the smallest numeric volume on the happy path", () => {
+  it("should return the id with the lowest price on the happy path", () => {
     const conditionnements = makeSauceFromApi("TWO_FORMATS").conditionnements;
     expect(defaultConditioningId(conditionnements)).toBe("cond-11");
   });
@@ -132,12 +141,20 @@ describe("defaultConditioningId", () => {
     expect(defaultConditioningId([])).toBeNull();
   });
 
-  it("should keep the first item when two volumes are numerically equal", () => {
-    const equalVolumes: Sauce["conditionnements"] = [
+  it("should keep the first item when two packagings share the same price", () => {
+    const equalPrices: Sauce["conditionnements"] = [
       { id: "cond-a", volume: "250ml", prix: 5 },
-      { id: "cond-b", volume: "250ml", prix: 7 },
+      { id: "cond-b", volume: "500ml", prix: 5 },
     ];
-    expect(defaultConditioningId(equalVolumes)).toBe("cond-a");
+    expect(defaultConditioningId(equalPrices)).toBe("cond-a");
+  });
+
+  it("should prefer the cheaper packaging even when a larger volume parses as a smaller number", () => {
+    const mixedUnits: Sauce["conditionnements"] = [
+      { id: "cond-large", volume: "1L", prix: 15 },
+      { id: "cond-small", volume: "250ml", prix: 6 },
+    ];
+    expect(defaultConditioningId(mixedUnits)).toBe("cond-small");
   });
 });
 
@@ -179,7 +196,7 @@ describe("useSauceDetailQuery", () => {
     const { result } = renderHook(() => useSauceDetailQuery(`  ${SAUCE_IDS.TWO_FORMATS}  `));
 
     await waitFor(() => expect(result.current.isLoading).toBe(false));
-    expect(FETCH_SAUCE_MOCK).toHaveBeenCalledWith(SAUCE_IDS.TWO_FORMATS);
+    expect(FETCH_SAUCE_MOCK).toHaveBeenCalledWith(SAUCE_IDS.TWO_FORMATS, getStableStorefrontHeaders());
   });
 
   it("should keep error undefined for a 404 response", async () => {
@@ -326,7 +343,7 @@ describe("useSaucePurchaseSelection", () => {
     expect(result.current.selected?.id).toBe("cond-10");
   });
 
-  it("should set selected undefined when selectedCond does not exist in packagings", async () => {
+  it("should fall back to the default packaging when selectedCond does not exist", async () => {
     const { result } = renderHook(() => useSaucePurchaseSelection(makeSauceFromApi("TWO_FORMATS")));
 
     await waitFor(() => expect(result.current.selectedCond).toBe("cond-11"));
@@ -335,8 +352,8 @@ describe("useSaucePurchaseSelection", () => {
       result.current.setSelectedCond("unknown-cond");
     });
 
-    expect(result.current.selectedCond).toBe("unknown-cond");
-    expect(result.current.selected).toBeUndefined();
+    await waitFor(() => expect(result.current.selectedCond).toBe("cond-11"));
+    expect(result.current.selected?.id).toBe("cond-11");
   });
 
   it("should update quantity when setQuantity is called", () => {
@@ -382,6 +399,36 @@ describe("useSaucePurchaseSelection", () => {
 
     expect(result.current.quantity).toBe(1);
     expect(result.current.selectedCond).toBe(expectedCond);
+  });
+
+  it("should keep the user packaging choice when the same sauce is reloaded (e.g. market change)", async () => {
+    const initialSauce = makeSauceFromApi("TWO_FORMATS");
+    const reloadedSauce: Sauce = {
+      ...initialSauce,
+      conditionnements: initialSauce.conditionnements.map((c) => ({
+        ...c,
+        prix: c.id === "cond-11" ? 4.5 : 8.5,
+      })),
+    };
+
+    const { result, rerender } = renderHook(
+      ({ sauce }: PURCHASE_PROPS) => useSaucePurchaseSelection(sauce),
+      { initialProps: { sauce: initialSauce } as PURCHASE_PROPS },
+    );
+
+    await waitFor(() => expect(result.current.selectedCond).toBe("cond-11"));
+
+    act(() => {
+      result.current.setSelectedCond("cond-10");
+    });
+    act(() => {
+      result.current.setQuantity(3);
+    });
+
+    rerender({ sauce: reloadedSauce });
+
+    expect(result.current.selectedCond).toBe("cond-10");
+    expect(result.current.quantity).toBe(3);
   });
 
   it("should keep current quantity when sauce changes but default selected id stays the same", async () => {

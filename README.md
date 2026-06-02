@@ -26,7 +26,7 @@ La **spec complète** (parcours utilisateur, stack détaillée, architecture des
 - `src/context/`, `src/hooks/`, `src/schemas/`, `src/mappers/` — état global (auth), hooks métier, validation Yup, transformation des payloads.
 - `src/routes/` — routeur et gardes (ex. accès admin).
 - `src/init/` — initialisation côté client (ex. session).
-- `src/services/` — appels HTTP vers l’API (auth, sauces, catégories).
+- `src/services/api/` — appels HTTP vers l’API (auth, sauces, catégories).
 - `src/tests/` — tests en miroir de `src/` (même arborescence logique).
 - `.github/` — **CI** (`workflows/ci.yml`), **Dependabot** (`dependabot.yml`), **auto-merge** ciblé (`dependabot-auto-merge.yml`).
 

@@ -5,7 +5,7 @@ import AuthCard from "../components/Auth/AuthCard";
 import AuthPageLayout from "../components/Auth/AuthPageLayout";
 import { useToast } from "../hooks/useToast";
 import { useAuthentication } from "../hooks/useAuthentication";
-import { postRegister } from "../services/users/authentication";
+import { postRegister } from "../services/api/users/authentication";
 import { RegisterFormData } from "../types/user";
 import { Link } from "react-router-dom";
 import Button from "@/common/button/button";

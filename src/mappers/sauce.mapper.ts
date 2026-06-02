@@ -44,5 +44,7 @@ export function sauceMapper(api: SauceApiSerialized): Sauce {
     accroche: api.tagline.trim() || undefined,
     conditionnements,
     ingredients,
+    display_currency: api.display_currency,
+    prices_base_currency: api.prices_base_currency,
   };
 }

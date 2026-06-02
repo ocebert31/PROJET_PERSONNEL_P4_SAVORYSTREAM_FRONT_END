@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, waitFor } from "@testing-library/react";
-import * as categoryService from "../../services/sauces/category/categoryService";
+import * as categoryService from "../../services/api/sauces/category/categoryService";
 import { useGetSauceCategories } from "../../hooks/useGetSauceCategories";
 
 const hoisted = vi.hoisted(() => ({
@@ -14,7 +14,7 @@ vi.mock("../../hooks/useToast", () => ({
   }),
 }));
 
-vi.mock("../../services/sauces/category/categoryService", () => ({
+vi.mock("../../services/api/sauces/category/categoryService", () => ({
   fetchAdminCategories: vi.fn(),
 }));
 

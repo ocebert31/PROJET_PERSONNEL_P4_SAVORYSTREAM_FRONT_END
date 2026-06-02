@@ -1,6 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { createMockMarketValue } from "../../../../helpers/mockMarket";
+
+vi.mock("../../../../../context/marketContext", () => ({
+  useMarket: () => createMockMarketValue(),
+}));
 import type { Sauce } from "../../../../../types/sauce";
 import SauceDetailPurchasePanel from "../../../../../components/Sauce/Detail/Purchase/SauceDetailPurchasePanel";
 

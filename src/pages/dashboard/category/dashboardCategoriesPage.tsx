@@ -5,7 +5,7 @@ import InlineErrorMessage from "../../../common/feedback/inlineErrorMessage";
 import DashboardCreateActionLink from "../../../common/section/dashboardCreateActionLink";
 import DashboardEntityListSection from "../../../common/section/dashboardEntityListSection";
 import DashboardPageLayout from "../../../common/layout/dashboardPageLayout";
-import { fetchAdminCategories } from "../../../services/sauces/category/categoryService";
+import { fetchAdminCategories } from "../../../services/api/sauces/category/categoryService";
 import type { SauceCategory } from "../../../types/sauceCategory";
 import { useCategoryRowActions } from "../../../hooks/useCategoryRowActions";
 import { useAsyncStatus } from "../../../hooks/useAsyncStatus";

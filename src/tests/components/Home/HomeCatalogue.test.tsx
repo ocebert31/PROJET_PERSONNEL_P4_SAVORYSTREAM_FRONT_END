@@ -1,6 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { createMockMarketValue } from "../../helpers/mockMarket";
+
+vi.mock("../../../context/marketContext", () => ({
+  useMarket: () => createMockMarketValue(),
+}));
 import type { Sauce } from "../../../types/sauce";
 import HomeCatalogue from "../../../components/Home/HomeCatalogue";
 

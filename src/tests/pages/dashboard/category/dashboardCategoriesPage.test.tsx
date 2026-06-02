@@ -5,11 +5,11 @@ import { MemoryRouter } from "react-router-dom";
 import type { ReactNode } from "react";
 import type { SauceCategory } from "../../../../types/sauceCategory";
 import DashboardCategoriesPage from "../../../../pages/dashboard/category/dashboardCategoriesPage";
-import { ApiError } from "../../../../services/apiRequest/apiError";
-import { fetchAdminCategories } from "../../../../services/sauces/category/categoryService";
+import { ApiError } from "../../../../services/api/apiRequest/apiError";
+import { fetchAdminCategories } from "../../../../services/api/sauces/category/categoryService";
 import { useCategoryRowActions } from "../../../../hooks/useCategoryRowActions";
 
-vi.mock("../../../../services/sauces/category/categoryService", () => ({
+vi.mock("../../../../services/api/sauces/category/categoryService", () => ({
   fetchAdminCategories: vi.fn(),
 }));
 

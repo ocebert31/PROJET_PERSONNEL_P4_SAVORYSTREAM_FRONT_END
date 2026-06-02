@@ -5,17 +5,31 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import SauceDetail from "../../pages/sauceDetailPage";
 import { AuthProvider } from "../../context/authContext";
 import { CartProvider } from "../../context/cartContext";
-import { ApiError } from "../../services/apiRequest/apiError";
+import { MarketProvider } from "../../context/marketContext";
+import { ApiError } from "../../services/api/apiRequest/apiError";
 import type { SauceApiSerialized } from "../../types/sauce";
-import { fetchSauce } from "../../services/sauces/sauceService";
+import { fetchSauce } from "../../services/api/sauces/sauceService";
 
-vi.mock("../../services/sauces/sauceService", () => ({
+vi.mock("../../services/api/sauces/sauceService", () => ({
   fetchSauce: vi.fn(),
   fetchSauces: vi.fn(),
   createSauce: vi.fn(),
 }));
 
-vi.mock("../../services/carts/cartService", () => ({
+vi.mock("../../services/api/localisations/localisationService", () => ({
+  fetchLocalisations: vi.fn().mockResolvedValue({
+    localisations: {
+      language: "fr",
+      locale_tag: "fr-FR",
+      country_alpha2: "FR",
+      currency: "EUR",
+      vat_rate: "0.2",
+      sources: { country: "default_config", language: "default" },
+    },
+  }),
+}));
+
+vi.mock("../../services/api/carts/cartService", () => ({
   fetchCart: vi.fn().mockResolvedValue({
     cart: {
       id: "cart-sauce-detail-test",
@@ -63,13 +77,15 @@ function detailApiSauce(): SauceApiSerialized {
 function renderSauceDetail(initialPath: string) {
   return render(
     <MemoryRouter initialEntries={[initialPath]}>
-      <AuthProvider>
-        <CartProvider>
-          <Routes>
-            <Route path="/sauce/:id" element={<SauceDetail />} />
-          </Routes>
-        </CartProvider>
-      </AuthProvider>
+      <MarketProvider>
+        <AuthProvider>
+          <CartProvider>
+            <Routes>
+              <Route path="/sauce/:id" element={<SauceDetail />} />
+            </Routes>
+          </CartProvider>
+        </AuthProvider>
+      </MarketProvider>
     </MemoryRouter>
   );
 }

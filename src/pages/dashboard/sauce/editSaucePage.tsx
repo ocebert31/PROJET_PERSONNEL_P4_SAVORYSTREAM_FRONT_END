@@ -19,10 +19,10 @@ import { useGetSauceCategories } from "../../../hooks/useGetSauceCategories";
 import type { SauceConditioningListFormSlice, SauceCreateFormValues, SauceIngredientListFormSlice } from "../../../schemas/sauceCreateSchema";
 import { SauceEditFormSchema, buildSauceEditFormDefaultsFromApi, emptySauceEditFormValues, type SauceEditFormValues } from "../../../schemas/sauceUpdateSchema";
 import { buildSauceEditFormData } from "../../../mappers/buildSauceEditFormData";
-import { updateSauce } from "../../../services/sauces/sauceService";
-import { isVersionConflictApiError } from "../../../services/apiRequest/apiError";
+import { updateSauce } from "../../../services/api/sauces/sauceService";
+import { isVersionConflictApiError } from "../../../services/api/apiRequest/apiError";
 import AdminFormPageLayout from "../../../common/layout/adminFormPageLayout";
-import { toErrorMessage } from "../../../utils/errorMessage";
+import { toErrorMessage } from "../../../errors/toErrorMessage";
 import { useAsyncStatus } from "../../../hooks/useAsyncStatus";
 
 const VERSION_CONFLICT_USER_MESSAGE = "Cette fiche a été modifiée ailleurs ou la version côté serveur ne correspond plus. Rechargez les données pour repartir de l'état actuel du serveur.";

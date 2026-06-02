@@ -5,12 +5,12 @@ import { v4 as uuidv4 } from 'uuid';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import LoginPage from '../../pages/loginPage';
-import * as authService from '../../services/users/authentication';
+import * as authService from '../../services/api/users/authentication';
 import * as authContext from '../../context/authContext';
 import * as toastHook from '../../hooks/useToast';
 
-vi.mock('../../services/users/authentication', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../../services/users/authentication')>();
+vi.mock('../../services/api/users/authentication', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../services/api/users/authentication')>();
   return {
     ...actual,
     postLogin: vi.fn(),

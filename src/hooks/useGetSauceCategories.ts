@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchAdminCategories } from "../services/sauces/category/categoryService";
+import { fetchAdminCategories } from "../services/api/sauces/category/categoryService";
 import type { SauceCategory } from "../types/sauceCategory";
 import { useToast } from "./useToast";
 

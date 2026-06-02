@@ -3,11 +3,11 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import CreateCategoryPage from "../../../../pages/dashboard/category/createCategoryPage";
-import { ApiError } from "../../../../services/apiRequest/apiError";
-import { createAdminCategory } from "../../../../services/sauces/category/categoryService";
+import { ApiError } from "../../../../services/api/apiRequest/apiError";
+import { createAdminCategory } from "../../../../services/api/sauces/category/categoryService";
 import { useToast } from "../../../../hooks/useToast";
 
-vi.mock("../../../../services/sauces/category/categoryService", () => ({
+vi.mock("../../../../services/api/sauces/category/categoryService", () => ({
   createAdminCategory: vi.fn(),
 }));
 

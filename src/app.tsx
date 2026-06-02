@@ -8,11 +8,13 @@ import { CartProvider } from "./context/cartContext";
 import SessionInitializer from './init/sessionInitializer';
 import { ConsentProvider } from './context/consentContext';
 import CookieConsentBanner from "./components/Consent/CookieConsentBanner";
+import { MarketProvider } from "./context/marketContext";
 
 function App() {
   return (
     <ToastProvider>
       <ConsentProvider>
+        <MarketProvider>
         <AuthProvider>
           <CartProvider>
             <SessionInitializer />
@@ -29,6 +31,7 @@ function App() {
             <CookieConsentBanner />
           </CartProvider>
         </AuthProvider>
+        </MarketProvider>
       </ConsentProvider>
     </ToastProvider>
   );

@@ -5,12 +5,12 @@ import Button from "../../../common/button/button";
 import InputFieldForm from "../../../common/fields/inputFieldForm";
 import AsyncStateView from "../../../common/feedback/asyncStateView";
 import InlineErrorMessage from "../../../common/feedback/inlineErrorMessage";
-import { fetchAdminCategoryById } from "../../../services/sauces/category/categoryService";
+import { fetchAdminCategoryById } from "../../../services/api/sauces/category/categoryService";
 import { useToast } from "../../../hooks/useToast";
 import { useEditCategory } from "../../../hooks/useEditCategory";
 import AdminFormPageLayout from "../../../common/layout/adminFormPageLayout";
 import type { CreateCategoryFormValues } from "../../../types/sauceCategory";
-import { toErrorMessage } from "../../../utils/errorMessage";
+import { toErrorMessage } from "../../../errors/toErrorMessage";
 import { useAsyncStatus } from "../../../hooks/useAsyncStatus";
 
 function EditCategoryPage() {

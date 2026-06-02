@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import type { EditSauceConditioningRows, UseEditSauceConditioningsArgs } from "../types/conditioning";
-import { createSauceConditioning, deleteSauceConditioning, updateSauceConditioning } from "../services/sauces/sauceService";
+import { createSauceConditioning, deleteSauceConditioning, updateSauceConditioning } from "../services/api/sauces/sauceService";
 
 export function useEditSauceConditionings({ sauceId, getValues, removeConditioning }: UseEditSauceConditioningsArgs) {
   const [pendingConditioningDeletes, setPendingConditioningDeletes] = useState<string[]>([]);

@@ -9,8 +9,8 @@ import CreateSaucePage from "../../../../pages/dashboard/sauce/createSaucePage";
 import type { SauceCreateFormValues } from "../../../../schemas/sauceCreateSchema";
 import { sauceCreateDefaultValues } from "../../../../schemas/sauceCreateSchema";
 import type { SauceCreateResponse } from "../../../../types/sauce";
-import { ApiError } from "../../../../services/apiRequest/apiError";
-import * as sauceService from "../../../../services/sauces/sauceService";
+import { ApiError } from "../../../../services/api/apiRequest/apiError";
+import * as sauceService from "../../../../services/api/sauces/sauceService";
 import { buildSauceCreateFormData } from "../../../../mappers/buildSauceCreateFormData";
 
 const hoisted = vi.hoisted(() => ({
@@ -48,7 +48,7 @@ vi.mock("../../../../hooks/useGetSauceCategories", () => ({
   useGetSauceCategories: hoisted.useGetSauceCategories,
 }));
 
-vi.mock("../../../../services/sauces/sauceService", () => ({
+vi.mock("../../../../services/api/sauces/sauceService", () => ({
   createSauce: vi.fn(),
 }));
 

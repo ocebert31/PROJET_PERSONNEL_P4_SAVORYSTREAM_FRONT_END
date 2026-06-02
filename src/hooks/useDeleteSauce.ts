@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
-import { deleteSauce } from "../services/sauces/sauceService";
-import { toErrorMessage } from "../utils/errorMessage";
+import { deleteSauce } from "../services/api/sauces/sauceService";
+import { toErrorMessage } from "../errors/toErrorMessage";
 
 type UseDeleteSauceResult = {
   deletingSauceId: string | null;

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import type { UserPublic } from "../types/user";
-import { fetchCurrentUser, revokeAndClear } from "../services/users/authentication";
+import { fetchCurrentUser, revokeAndClear } from "../services/api/users/authentication";
 
 type AuthContextValue = {
   user: UserPublic | null;

@@ -6,7 +6,7 @@ import AuthPageLayout from "../components/Auth/AuthPageLayout";
 import { useAuth } from "../context/authContext";
 import { useToast } from "../hooks/useToast";
 import { useAuthentication } from "../hooks/useAuthentication";
-import { postLogin } from "../services/users/authentication";
+import { postLogin } from "../services/api/users/authentication";
 import type { LoginFormData } from "../types/user";
 import { Link } from "react-router-dom";
 import Button from "../common/button/button";

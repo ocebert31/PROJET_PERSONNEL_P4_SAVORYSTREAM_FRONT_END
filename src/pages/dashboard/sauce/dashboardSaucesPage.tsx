@@ -5,7 +5,7 @@ import DashboardCreateActionLink from "../../../common/section/dashboardCreateAc
 import DashboardEntityListSection from "../../../common/section/dashboardEntityListSection";
 import DashboardPageLayout from "../../../common/layout/dashboardPageLayout";
 import EntityRowActions from "../../../common/button/entityRowActions";
-import { fetchSauces } from "../../../services/sauces/sauceService";
+import { fetchSauces } from "../../../services/api/sauces/sauceService";
 import type { SauceApiSerialized } from "../../../types/sauce";
 import { useSauceRowActions } from "../../../hooks/useSauceRowActions";
 import { useAsyncStatus } from "../../../hooks/useAsyncStatus";

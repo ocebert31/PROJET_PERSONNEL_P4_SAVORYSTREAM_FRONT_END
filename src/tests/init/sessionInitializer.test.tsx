@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, waitFor } from "@testing-library/react";
 import SessionInitializer from "../../init/sessionInitializer";
 import * as authContextModule from "@/context/authContext";
-import * as authenticationService from "@/services/users/authentication";
+import * as authenticationService from "@/services/api/users/authentication";
 
 vi.mock("@/context/authContext", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/context/authContext")>();
@@ -12,8 +12,8 @@ vi.mock("@/context/authContext", async (importOriginal) => {
   };
 });
 
-vi.mock("@/services/users/authentication", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/services/users/authentication")>();
+vi.mock("@/services/api/users/authentication", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/services/api/users/authentication")>();
   return {
     ...actual,
     bootstrapSession: vi.fn(),

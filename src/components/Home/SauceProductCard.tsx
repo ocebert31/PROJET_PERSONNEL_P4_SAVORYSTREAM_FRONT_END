@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import type { Sauce } from "../../types/sauce";
-import { formatPrimaryPriceLabel } from "../../utils/saucePricing";
+import { formatFirstSauceConditionnementPrice } from "../../usecases/pricing/formatFirstSauceConditionnementPrice";
+import { useMarket } from "../../context/marketContext";
 
 function SauceProductCard({ sauce }: { sauce: Sauce }) {
-  const priceLabel = formatPrimaryPriceLabel(sauce);
+  const { displayCurrency, localeTag } = useMarket();
+  const priceLabel = formatFirstSauceConditionnementPrice(sauce, displayCurrency, localeTag);
   const availabilityClassName = sauce.is_available ? "status-badge-success" : "status-badge-destructive";
 
   return (

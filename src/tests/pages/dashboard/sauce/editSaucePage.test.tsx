@@ -12,8 +12,8 @@ import {
   deleteSauceConditioning,
   updateSauceIngredient,
   deleteSauceIngredient,
-} from "../../../../services/sauces/sauceService";
-import { ApiError } from "../../../../services/apiRequest/apiError";
+} from "../../../../services/api/sauces/sauceService";
+import { ApiError } from "../../../../services/api/apiRequest/apiError";
 import type { SauceApiSerialized } from "../../../../types/sauce";
 
 const hoisted = vi.hoisted(() => ({
@@ -50,7 +50,16 @@ vi.mock("../../../../hooks/useGetSauceCategories", () => ({
   }),
 }));
 
-vi.mock("../../../../services/sauces/sauceService", () => ({
+import { getStableStorefrontHeaders } from "../../../helpers/mockMarket";
+
+vi.mock("../../../../context/marketContext", () => ({
+  useMarket: () => ({
+    acceptLanguage: "fr-FR",
+    getStorefrontHeaders: getStableStorefrontHeaders,
+  }),
+}));
+
+vi.mock("../../../../services/api/sauces/sauceService", () => ({
   fetchSauce: vi.fn(),
   createSauceConditioning: vi.fn(),
   createSauceIngredient: vi.fn(),

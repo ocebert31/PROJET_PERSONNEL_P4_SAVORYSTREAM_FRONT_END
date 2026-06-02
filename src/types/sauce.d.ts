@@ -17,6 +17,8 @@ export interface Sauce {
   conditionnements: Conditioning[];
   ingredients?: Ingredient[];
   accroche?: string;
+  display_currency?: string;
+  prices_base_currency?: string;
 }
 
 export interface ProductVariantsProps {
@@ -65,6 +67,8 @@ export interface SauceApiSerialized {
   stock: { id: string; quantity: number } | null;
   conditionings: Array<{ id: string; volume: string; price: string }>;
   ingredients: Array<{ id: string; name: string; quantity: string }>;
+  display_currency?: string;
+  prices_base_currency?: string;
   created_at: string;
   updated_at: string;
 }

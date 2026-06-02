@@ -1,22 +1,24 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Sauce } from "../types/sauce";
 import { sauceMapper } from "../mappers/sauce.mapper";
-import { fetchSauces } from "../services/sauces/sauceService";
+import { fetchSauces } from "../services/api/sauces/sauceService";
 import HomeHero from "../components/Home/HomeHero";
 import HomeCatalogue from "../components/Home/HomeCatalogue";
 import HomeTrustStrip from "../components/Home/HomeTrustStrip";
 import AsyncStateView from "../common/feedback/asyncStateView";
-import { toErrorMessage } from "../utils/errorMessage";
+import { toErrorMessage } from "../errors/toErrorMessage";
 import { useAsyncStatus } from "../hooks/useAsyncStatus";
+import { useMarket } from "../context/marketContext";
 
 function HomePage() {
+  const { acceptLanguage, getStorefrontHeaders } = useMarket();
   const [sauces, setSauces] = useState<Sauce[]>([]);
   const { errorMessage, startLoading, setSuccess, setError, isBusy, isSuccess, isError } = useAsyncStatus("idle");
 
   const loadSauces = useCallback(async (isCancelled: () => boolean = () => false) => {
     startLoading();
     try {
-      const { sauces: apiSauces } = await fetchSauces();
+      const { sauces: apiSauces } = await fetchSauces(getStorefrontHeaders());
       if (isCancelled()) return;
       setSauces(apiSauces.map(sauceMapper));
       if (isCancelled()) return;
@@ -27,7 +29,7 @@ function HomePage() {
       if (isCancelled()) return;
       setError(toErrorMessage(e, "Impossible de charger les sauces."));
     }
-  }, [setError, setSuccess, startLoading]);
+  }, [setError, setSuccess, startLoading, getStorefrontHeaders]);
 
   useEffect(() => {
     let cancelled = false;
@@ -35,7 +37,7 @@ function HomePage() {
     return () => {
       cancelled = true;
     };
-  }, [loadSauces]);
+  }, [loadSauces, acceptLanguage]);
 
   const hero = sauces[0];
   const heroImage = hero?.image_url ?? "/assets/bbq.jpg";
