@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import type { EditSauceIngredientRows, UseEditSauceIngredientsArgs } from "../types/ingredient";
-import { createSauceIngredient, deleteSauceIngredient, updateSauceIngredient } from "../services/sauces/sauceService";
+import { createSauceIngredient, deleteSauceIngredient, updateSauceIngredient } from "../services/api/sauces/sauceService";
 
 export function useEditSauceIngredients({ sauceId, getValues, removeIngredient }: UseEditSauceIngredientsArgs) {
   const [pendingIngredientDeletes, setPendingIngredientDeletes] = useState<string[]>([]);

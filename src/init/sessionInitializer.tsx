@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useAuth } from "@/context/authContext";
-import { bootstrapSession } from "@/services/users/authentication";
+import { bootstrapSession } from "@/services/api/users/authentication";
 
 /**
  * Au chargement : tente un refresh cookie puis charge le profil via `GET …/sessions/me` (sans stockage navigateur).

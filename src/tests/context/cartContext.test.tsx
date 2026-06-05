@@ -4,7 +4,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderHook } from "@testing-library/react";
 import { CartProvider, useCart } from "../../context/cartContext";
-import * as cartService from "../../services/carts/cartService";
+import * as cartService from "../../services/api/carts/cartService";
 import type { CartPayload } from "../../types/cart";
 import type { UserPublic } from "../../types/user";
 
@@ -22,8 +22,17 @@ vi.mock("../../context/authContext", () => ({
   }),
 }));
 
-vi.mock("../../services/carts/cartService", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../../services/carts/cartService")>();
+import { getStableStorefrontHeaders } from "../helpers/mockMarket";
+
+vi.mock("../../context/marketContext", () => ({
+  useMarket: () => ({
+    acceptLanguage: "fr-FR",
+    getStorefrontHeaders: getStableStorefrontHeaders,
+  }),
+}));
+
+vi.mock("../../services/api/carts/cartService", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../../services/api/carts/cartService")>();
   return {
     ...actual,
     fetchCart: vi.fn(),
@@ -240,7 +249,12 @@ describe("CartContext", () => {
         expect(screen.getByTestId("cart-id").textContent).toBe("after-add");
       });
       expect(screen.getByTestId("count").textContent).toBe("5");
-      expect(cartService.addCartItem).toHaveBeenCalledWith("sauce-x", "cond-y", 2);
+      expect(cartService.addCartItem).toHaveBeenCalledWith(
+        "sauce-x",
+        "cond-y",
+        2,
+        getStableStorefrontHeaders(),
+      );
     });
 
     it("updates local cart from updateCartItemQuantity response", async () => {
@@ -262,7 +276,7 @@ describe("CartContext", () => {
         expect(screen.getByTestId("cart-id").textContent).toBe("after-patch");
       });
       expect(screen.getByTestId("count").textContent).toBe("4");
-      expect(cartService.updateCartItemQuantity).toHaveBeenCalledWith("line-1", 4);
+      expect(cartService.updateCartItemQuantity).toHaveBeenCalledWith("line-1", 4, getStableStorefrontHeaders());
     });
 
     it("updates local cart from removeCartItem response", async () => {
@@ -284,7 +298,7 @@ describe("CartContext", () => {
         expect(screen.getByTestId("cart-id").textContent).toBe("after-remove");
       });
       expect(screen.getByTestId("count").textContent).toBe("0");
-      expect(cartService.removeCartItem).toHaveBeenCalledWith("line-1");
+      expect(cartService.removeCartItem).toHaveBeenCalledWith("line-1", getStableStorefrontHeaders());
     });
 
     it("updates local cart from clearCart response", async () => {

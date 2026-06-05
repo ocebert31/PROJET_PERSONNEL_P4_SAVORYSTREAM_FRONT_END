@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
-import { deleteAdminCategory } from "../services/sauces/category/categoryService";
-import { toErrorMessage } from "../utils/errorMessage";
+import { deleteAdminCategory } from "../services/api/sauces/category/categoryService";
+import { toErrorMessage } from "../errors/toErrorMessage";
 
 type UseDeleteCategoryResult = {
   deletingCategoryId: string | null;

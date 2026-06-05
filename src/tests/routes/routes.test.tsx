@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import * as authContext from '../../context/authContext';
 import { AuthProvider } from '../../context/authContext';
 import { CartProvider } from '../../context/cartContext';
+import { MarketProvider } from '../../context/marketContext';
 import RouterComponent from '../../routes/routerComponent';
 import '@testing-library/jest-dom';
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
@@ -28,13 +29,26 @@ vi.mock('../../pages/dashboard/category/createCategoryPage', () => ({
   default: () => <div>Create Category Page</div>,
 }));
 
-vi.mock('../../services/sauces/sauceService', () => ({
+vi.mock('../../services/api/sauces/sauceService', () => ({
   fetchSauces: vi.fn(),
   fetchSauce: vi.fn(),
   createSauce: vi.fn(),
 }));
 
-vi.mock('../../services/carts/cartService', () => ({
+vi.mock('../../services/api/localisations/localisationService', () => ({
+  fetchLocalisations: vi.fn().mockResolvedValue({
+    localisations: {
+      language: 'fr',
+      locale_tag: 'fr-FR',
+      country_alpha2: 'FR',
+      currency: 'EUR',
+      vat_rate: '0.2',
+      sources: { country: 'default_config', language: 'default' },
+    },
+  }),
+}));
+
+vi.mock('../../services/api/carts/cartService', () => ({
   fetchCart: vi.fn().mockResolvedValue({
     cart: {
       id: 'cart-routes-test',
@@ -51,7 +65,7 @@ vi.mock('../../services/carts/cartService', () => ({
   clearCart: vi.fn(),
 }));
 
-import { fetchSauces } from '../../services/sauces/sauceService';
+import { fetchSauces } from '../../services/api/sauces/sauceService';
 
 const mockedFetchSauces = vi.mocked(fetchSauces);
 
@@ -74,11 +88,13 @@ const stubCatalogueSauce: SauceApiSerialized = {
 const renderWithRouter = (initialRoute: string) => {
   render(
     <MemoryRouter initialEntries={[initialRoute]}>
-      <AuthProvider>
-        <CartProvider>
-          <RouterComponent />
-        </CartProvider>
-      </AuthProvider>
+      <MarketProvider>
+        <AuthProvider>
+          <CartProvider>
+            <RouterComponent />
+          </CartProvider>
+        </AuthProvider>
+      </MarketProvider>
     </MemoryRouter>
   );
 };

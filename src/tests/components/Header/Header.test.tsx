@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Header from "../../../components/Header/Header";
 import * as authContext from "../../../context/authContext";
 import * as cartContext from "../../../context/cartContext";
+import * as marketContext from "../../../context/marketContext";
+import { createMockMarketValue } from "../../helpers/mockMarket";
 import type { UserPublic } from "../../../types/user";
 
 const navigateMock = vi.fn();
@@ -64,6 +66,10 @@ function mockCart(overrides: Partial<ReturnType<typeof cartContext.useCart>>) {
   });
 }
 
+function mockMarket() {
+  vi.spyOn(marketContext, "useMarket").mockReturnValue(createMockMarketValue());
+}
+
 function renderHeader() {
   render(
     <BrowserRouter>
@@ -76,6 +82,7 @@ describe("Header", () => {
   beforeEach(() => {
     navigateMock.mockClear();
     mockCart({});
+    mockMarket();
     mockVisitorAuth();
   });
 
@@ -89,6 +96,7 @@ describe("Header", () => {
 
       expect(screen.getByRole("navigation", { name: "Navigation principale" })).toBeInTheDocument();
       expect(screen.getByRole("banner")).toBeInTheDocument();
+      expect(screen.getByLabelText("Pays")).toBeInTheDocument();
     });
   });
 

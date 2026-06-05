@@ -2,11 +2,11 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import Button from "../../../common/button/button";
 import InputFieldForm from "../../../common/fields/inputFieldForm";
-import { createAdminCategory } from "../../../services/sauces/category/categoryService";
+import { createAdminCategory } from "../../../services/api/sauces/category/categoryService";
 import { useToast } from "../../../hooks/useToast";
 import AdminFormPageLayout from "../../../common/layout/adminFormPageLayout";
 import type { CreateCategoryFormValues, CreateCategoryPageProps } from "../../../types/sauceCategory";
-import { toErrorMessage } from "../../../utils/errorMessage";
+import { toErrorMessage } from "../../../errors/toErrorMessage";
 
 function CreateCategoryPage({ onCreated }: CreateCategoryPageProps) {
   const navigate = useNavigate();

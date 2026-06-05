@@ -1,14 +1,14 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import RegisterPage from '../../pages/registerPage';
-import * as postRegister from '../../services/users/authentication';
+import * as postRegister from '../../services/api/users/authentication';
 import { vi, describe, beforeEach, test, expect } from 'vitest';
 import { v4 as uuidv4 } from 'uuid';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 
-vi.mock('../../services/users/authentication', async (importOriginal) => {
-    const actual = await importOriginal<typeof import('../../services/users/authentication')>();
+vi.mock('../../services/api/users/authentication', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('../../services/api/users/authentication')>();
     return {
         ...actual,
         postRegister: vi.fn().mockResolvedValue({ message: 'Inscription réussie.' }),

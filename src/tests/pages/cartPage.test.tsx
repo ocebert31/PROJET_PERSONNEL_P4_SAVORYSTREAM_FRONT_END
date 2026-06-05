@@ -1,4 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { createMockMarketValue } from "../helpers/mockMarket";
+
+vi.mock("../../context/marketContext", () => ({
+  useMarket: () => createMockMarketValue(),
+}));
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
@@ -174,7 +179,7 @@ describe("CartPage", () => {
       renderCartPage();
 
       expect(screen.getByText("Total")).toBeInTheDocument();
-      expect(screen.getByText("55.25 €")).toBeInTheDocument();
+      expect(screen.getByText(/55[,.]25/)).toBeInTheDocument();
     });
 
     it("shows clear-cart button when the cart has lines", () => {

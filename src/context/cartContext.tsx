@@ -14,9 +14,10 @@ import {
   fetchCart,
   removeCartItem,
   updateCartItemQuantity,
-} from "../services/carts/cartService";
+} from "../services/api/carts/cartService";
 import { useAuth } from "./authContext";
-import { toErrorMessage } from "../utils/errorMessage";
+import { useMarket } from "./marketContext";
+import { toErrorMessage } from "../errors/toErrorMessage";
 
 type CartLoadStatus = "idle" | "loading" | "error" | "ready";
 
@@ -35,6 +36,7 @@ const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
+  const { acceptLanguage, getStorefrontHeaders } = useMarket();
   const cartOwnerKey = user?.id ?? "guest";
 
   const [cart, setCart] = useState<CartPayload | null>(null);
@@ -45,7 +47,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setLoadStatus("loading");
     setLoadError(null);
     try {
-      const { cart: next } = await fetchCart();
+      const { cart: next } = await fetchCart(getStorefrontHeaders());
       setCart(next);
       setLoadStatus("ready");
     } catch (e) {
@@ -53,32 +55,50 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setLoadStatus("error");
       setLoadError(toErrorMessage(e, "Impossible de charger le panier."));
     }
-  }, []);
+  }, [getStorefrontHeaders]);
 
   useEffect(() => {
     setCart(null);
     void refreshCart();
-  }, [cartOwnerKey, refreshCart]);
+  }, [cartOwnerKey, acceptLanguage, refreshCart]);
 
-  const addItem = useCallback(async (sauceId: string, conditioningId: string, quantity: number) => {
-    const { cart: next } = await addCartItem(sauceId, conditioningId, quantity);
-    setCart(next);
-  }, []);
+  const addItem = useCallback(
+    async (sauceId: string, conditioningId: string, quantity: number) => {
+      const { cart: next } = await addCartItem(
+        sauceId,
+        conditioningId,
+        quantity,
+        getStorefrontHeaders(),
+      );
+      setCart(next);
+    },
+    [getStorefrontHeaders],
+  );
 
-  const updateLineQuantity = useCallback(async (lineId: string, quantity: number) => {
-    const { cart: next } = await updateCartItemQuantity(lineId, quantity);
-    setCart(next);
-  }, []);
+  const updateLineQuantity = useCallback(
+    async (lineId: string, quantity: number) => {
+      const { cart: next } = await updateCartItemQuantity(
+        lineId,
+        quantity,
+        getStorefrontHeaders(),
+      );
+      setCart(next);
+    },
+    [getStorefrontHeaders],
+  );
 
-  const removeLine = useCallback(async (lineId: string) => {
-    const { cart: next } = await removeCartItem(lineId);
-    setCart(next);
-  }, []);
+  const removeLine = useCallback(
+    async (lineId: string) => {
+      const { cart: next } = await removeCartItem(lineId, getStorefrontHeaders());
+      setCart(next);
+    },
+    [getStorefrontHeaders],
+  );
 
   const clearCart = useCallback(async () => {
-    const { cart: next } = await clearCartRequest();
+    const { cart: next } = await clearCartRequest(getStorefrontHeaders());
     setCart(next);
-  }, []);
+  }, [getStorefrontHeaders]);
 
   const value = useMemo(
     () => ({

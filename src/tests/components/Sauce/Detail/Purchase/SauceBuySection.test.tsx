@@ -1,6 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { createMockMarketValue } from "../../../../helpers/mockMarket";
+
+vi.mock("../../../../../context/marketContext", () => ({
+  useMarket: () => createMockMarketValue(),
+}));
 import type { Sauce } from "../../../../../types/sauce";
 import SauceBuySection from "../../../../../components/Sauce/Detail/Purchase/SauceBuySection";
 
@@ -35,6 +40,6 @@ describe("SauceBuySection", () => {
   it("shows total from prix and quantity", () => {
     const setQuantity = vi.fn();
     render(<SauceBuySection sauce={sauce} selected={selected} quantity={3} setQuantity={setQuantity} />);
-    expect(screen.getByText(/Total : 30.00 €/)).toBeInTheDocument();
+    expect(screen.getByText(/Total :.*30[,.]00/)).toBeInTheDocument();
   });
 });

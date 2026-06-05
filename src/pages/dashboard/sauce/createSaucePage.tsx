@@ -12,8 +12,8 @@ import type { SauceConditioningListFormSlice, SauceIngredientListFormSlice } fro
 import { useCreateSauceForm } from "../../../hooks/useCreateSauceForm";
 import { useToast } from "../../../hooks/useToast";
 import { useGetSauceCategories } from "../../../hooks/useGetSauceCategories";
-import { createSauce } from "../../../services/sauces/sauceService";
-import { ApiError } from "../../../services/apiRequest/apiError";
+import { createSauce } from "../../../services/api/sauces/sauceService";
+import { ApiError } from "../../../services/api/apiRequest/apiError";
 import { buildSauceCreateFormData } from "../../../mappers/buildSauceCreateFormData";
 import AdminFormPageLayout from "../../../common/layout/adminFormPageLayout";
 import Button from "../../../common/button/button";

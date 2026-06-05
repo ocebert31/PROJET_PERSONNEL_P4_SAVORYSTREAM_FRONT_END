@@ -18,6 +18,8 @@ function minimalApiSauce(
     stock: overrides.stock ?? null,
     conditionings: overrides.conditionings ?? [{ id: "c1", volume: "250ml", price: "3.99" }],
     ingredients: overrides.ingredients ?? [{ id: "i1", name: "Tomate", quantity: "20g" }],
+    display_currency: overrides.display_currency,
+    prices_base_currency: overrides.prices_base_currency,
     created_at: overrides.created_at ?? "2026-01-01T00:00:00.000Z",
     updated_at: overrides.updated_at ?? "2026-01-01T00:00:00.000Z",
   };
@@ -81,6 +83,8 @@ describe("sauceMapper", () => {
           { id: "i1", name: "Tomate", quantity: "200g" },
           { id: "i2", name: "Paprika", quantity: "5g" },
         ],
+        display_currency: "CHF",
+        prices_base_currency: "EUR",
       });
 
       const result = sauceMapper(api);
@@ -101,6 +105,8 @@ describe("sauceMapper", () => {
           { id: "i1", name: "Tomate", quantité: "200g" },
           { id: "i2", name: "Paprika", quantité: "5g" },
         ],
+        display_currency: "CHF",
+        prices_base_currency: "EUR",
       });
     });
   });
@@ -159,6 +165,29 @@ describe("sauceMapper", () => {
       const api = minimalApiSauce({ id: "s6", name: "No ingredients", ingredients: [] });
       const result = sauceMapper(api);
       expect(result.ingredients).toBeUndefined();
+    });
+
+    it("forwards display_currency and prices_base_currency when API provides them", () => {
+      const api = minimalApiSauce({
+        id: "s8",
+        name: "Swiss market",
+        display_currency: "CHF",
+        prices_base_currency: "EUR",
+      });
+
+      const result = sauceMapper(api);
+
+      expect(result.display_currency).toBe("CHF");
+      expect(result.prices_base_currency).toBe("EUR");
+    });
+
+    it("leaves market currency fields undefined when API omits them", () => {
+      const api = minimalApiSauce({ id: "s9", name: "Admin raw prices" });
+
+      const result = sauceMapper(api);
+
+      expect(result.display_currency).toBeUndefined();
+      expect(result.prices_base_currency).toBeUndefined();
     });
   });
 });

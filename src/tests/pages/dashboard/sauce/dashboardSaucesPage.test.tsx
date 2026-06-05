@@ -4,11 +4,11 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import type { ReactNode } from "react";
 import DashboardSaucesPage from "../../../../pages/dashboard/sauce/dashboardSaucesPage";
-import { ApiError } from "../../../../services/apiRequest/apiError";
+import { ApiError } from "../../../../services/api/apiRequest/apiError";
 import type { SauceApiSerialized } from "../../../../types/sauce";
 import { useSauceRowActions } from "../../../../hooks/useSauceRowActions";
 
-vi.mock("../../../../services/sauces/sauceService", () => ({
+vi.mock("../../../../services/api/sauces/sauceService", () => ({
   fetchSauces: vi.fn(),
 }));
 
@@ -67,7 +67,7 @@ vi.mock("../../../../common/button/entityRowActions", () => ({
   ),
 }));
 
-import { fetchSauces } from "../../../../services/sauces/sauceService";
+import { fetchSauces } from "../../../../services/api/sauces/sauceService";
 
 const mockedFetchSauces = vi.mocked(fetchSauces);
 const mockedUseSauceRowActions = vi.mocked(useSauceRowActions);

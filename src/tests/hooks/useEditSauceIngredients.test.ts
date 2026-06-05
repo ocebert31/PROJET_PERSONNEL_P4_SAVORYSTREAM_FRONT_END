@@ -5,10 +5,10 @@ import {
   createSauceIngredient,
   deleteSauceIngredient,
   updateSauceIngredient,
-} from "../../services/sauces/sauceService";
+} from "../../services/api/sauces/sauceService";
 import type { EditSauceIngredientRows } from "../../types/ingredient";
 
-vi.mock("../../services/sauces/sauceService", () => ({
+vi.mock("../../services/api/sauces/sauceService", () => ({
   createSauceIngredient: vi.fn(),
   deleteSauceIngredient: vi.fn(),
   updateSauceIngredient: vi.fn(),

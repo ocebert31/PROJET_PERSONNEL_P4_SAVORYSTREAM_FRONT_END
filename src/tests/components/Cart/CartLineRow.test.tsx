@@ -1,4 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
+import { createMockMarketValue } from "../../helpers/mockMarket";
+
+vi.mock("../../../context/marketContext", () => ({
+  useMarket: () => createMockMarketValue(),
+}));
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
@@ -57,8 +62,8 @@ describe("CartLineRow", () => {
       const link = screen.getByRole("link", { name: /Sauce A/i });
       expect(link).toHaveAttribute("href", "/sauce/sauce-a");
       expect(screen.getByText(/250ml/)).toBeInTheDocument();
-      expect(screen.getByText(/10\.00 €/)).toBeInTheDocument();
-      expect(screen.getByText(/20\.00 €/)).toBeInTheDocument();
+      expect(screen.getByText(/10[,.]00/)).toBeInTheDocument();
+      expect(screen.getByText(/20[,.]00/)).toBeInTheDocument();
     });
 
     it("calls callbacks when quantity buttons or remove are used", async () => {

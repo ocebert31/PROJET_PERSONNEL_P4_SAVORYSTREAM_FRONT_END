@@ -5,10 +5,10 @@ import {
   createSauceConditioning,
   deleteSauceConditioning,
   updateSauceConditioning,
-} from "../../services/sauces/sauceService";
+} from "../../services/api/sauces/sauceService";
 import type { EditSauceConditioningRows } from "../../types/conditioning";
 
-vi.mock("../../services/sauces/sauceService", () => ({
+vi.mock("../../services/api/sauces/sauceService", () => ({
   createSauceConditioning: vi.fn(),
   deleteSauceConditioning: vi.fn(),
   updateSauceConditioning: vi.fn(),

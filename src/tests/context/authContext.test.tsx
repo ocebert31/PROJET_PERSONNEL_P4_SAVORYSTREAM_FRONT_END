@@ -2,11 +2,11 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { AuthProvider, useAuth } from "../../context/authContext";
-import * as authenticationService from "../../services/users/authentication";
+import * as authenticationService from "../../services/api/users/authentication";
 import type { UserPublic } from "../../types/user";
 
-vi.mock("../../services/users/authentication", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../../services/users/authentication")>();
+vi.mock("../../services/api/users/authentication", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../../services/api/users/authentication")>();
   return {
     ...actual,
     fetchCurrentUser: vi.fn(),

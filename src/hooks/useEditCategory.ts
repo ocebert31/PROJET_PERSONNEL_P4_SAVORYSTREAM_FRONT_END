@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
-import { updateAdminCategory } from "../services/sauces/category/categoryService";
+import { updateAdminCategory } from "../services/api/sauces/category/categoryService";
 import type { SauceCategory } from "../types/sauceCategory";
-import { toErrorMessage } from "../utils/errorMessage";
+import { toErrorMessage } from "../errors/toErrorMessage";
 
 type UseEditCategoryResult = {
   editingCategoryId: string | null;

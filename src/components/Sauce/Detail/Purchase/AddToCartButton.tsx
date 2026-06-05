@@ -3,7 +3,7 @@ import type { AddToCartProps } from "@/types/sauce";
 import { useToast } from "@/hooks/useToast";
 import { useCart } from "@/context/cartContext";
 import Button from "@/common/button/button";
-import { toErrorMessage } from "@/utils/errorMessage";
+import { toErrorMessage } from "@/errors/toErrorMessage";
 
 function AddToCartButton({ sauce, selected, quantity }: AddToCartProps) {
   const { showError } = useToast();

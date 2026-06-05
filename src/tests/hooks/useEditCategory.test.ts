@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 import { useEditCategory } from "../../hooks/useEditCategory";
-import { updateAdminCategory } from "../../services/sauces/category/categoryService";
-import { ApiError } from "../../services/apiRequest/apiError";
+import { updateAdminCategory } from "../../services/api/sauces/category/categoryService";
+import { ApiError } from "../../services/api/apiRequest/apiError";
 import type { SauceCategory } from "../../types/sauceCategory";
 
-vi.mock("../../services/sauces/category/categoryService", () => ({
+vi.mock("../../services/api/sauces/category/categoryService", () => ({
   updateAdminCategory: vi.fn(),
 }));
 

@@ -4,13 +4,22 @@ import userEvent from "@testing-library/user-event";
 import HomePage from "../../pages/homePage";
 import { MemoryRouter } from "react-router-dom";
 import type { SauceApiSerialized } from "../../types/sauce";
-import { ApiError } from "../../services/apiRequest/apiError";
+import { ApiError } from "../../services/api/apiRequest/apiError";
 
-vi.mock("../../services/sauces/sauceService", () => ({
+vi.mock("../../services/api/sauces/sauceService", () => ({
   fetchSauces: vi.fn(),
 }));
 
-import { fetchSauces } from "../../services/sauces/sauceService";
+import { getStableStorefrontHeaders } from "../helpers/mockMarket";
+
+vi.mock("../../context/marketContext", () => ({
+  useMarket: () => ({
+    acceptLanguage: "fr-FR",
+    getStorefrontHeaders: getStableStorefrontHeaders,
+  }),
+}));
+
+import { fetchSauces } from "../../services/api/sauces/sauceService";
 
 const mockedFetchSauces = vi.mocked(fetchSauces);
 
@@ -97,13 +106,13 @@ describe("HomePage", () => {
 
   it("should display the price for sauces with conditionnements", async () => {
     renderHomePage();
-    expect(await screen.findByText("3.99 €")).toBeInTheDocument();
-    expect(screen.getByText("4.49 €")).toBeInTheDocument();
+    expect(await screen.findByText(/3[,.]99/)).toBeInTheDocument();
+    expect(screen.getByText(/4[,.]49/)).toBeInTheDocument();
   });
 
   it("should display 'N/A €' when no conditionnement is available", async () => {
     renderHomePage();
-    expect(await screen.findByText("N/A €")).toBeInTheDocument();
+    expect(await screen.findByText(/N\/A EUR/)).toBeInTheDocument();
   });
 
   it("should display 'Disponible' for available sauces", async () => {

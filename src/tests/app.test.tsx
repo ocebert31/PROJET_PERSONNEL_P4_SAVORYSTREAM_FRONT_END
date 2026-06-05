@@ -28,6 +28,12 @@ vi.mock("../context/consentContext", () => ({
   ),
 }));
 
+vi.mock("../context/marketContext", () => ({
+  MarketProvider: ({ children }: { children: ReactNode }) => (
+    <div data-testid="market-provider">{children}</div>
+  ),
+}));
+
 vi.mock("../init/sessionInitializer", () => ({
   default: () => <div data-testid="session-initializer" />,
 }));
@@ -53,6 +59,7 @@ describe("App", () => {
     render(<App />);
     expect(screen.getByTestId("toast-provider")).toBeInTheDocument();
     expect(screen.getByTestId("consent-provider")).toBeInTheDocument();
+    expect(screen.getByTestId("market-provider")).toBeInTheDocument();
     expect(screen.getByTestId("auth-provider")).toBeInTheDocument();
     expect(screen.getByTestId("cart-provider")).toBeInTheDocument();
     expect(screen.getByTestId("session-initializer")).toBeInTheDocument();

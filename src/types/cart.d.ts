@@ -17,6 +17,8 @@ export interface CartPayload {
   items_count: number;
   total_amount: number;
   items: CartLineItem[];
+  display_currency?: string;
+  prices_base_currency?: string;
 }
 
 export interface CartShowResponse {

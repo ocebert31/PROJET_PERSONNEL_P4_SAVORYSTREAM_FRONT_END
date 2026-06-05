@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 import { useDeleteSauce } from "../../hooks/useDeleteSauce";
-import { deleteSauce } from "../../services/sauces/sauceService";
-import { ApiError } from "../../services/apiRequest/apiError";
+import { deleteSauce } from "../../services/api/sauces/sauceService";
+import { ApiError } from "../../services/api/apiRequest/apiError";
 
-vi.mock("../../services/sauces/sauceService", () => ({
+vi.mock("../../services/api/sauces/sauceService", () => ({
   deleteSauce: vi.fn(),
 }));
 

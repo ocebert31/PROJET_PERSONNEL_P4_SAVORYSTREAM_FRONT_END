@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { toErrorMessage } from "../utils/errorMessage";
+import { toErrorMessage } from "../errors/toErrorMessage";
 
 type UseDashboardEntityLoaderOptions<T> = {
   fetchItems: () => Promise<T[]>;

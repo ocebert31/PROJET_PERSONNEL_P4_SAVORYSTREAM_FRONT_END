@@ -1,33 +1,35 @@
-import { useState, useMemo, useEffect, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import type { Conditioning, Sauce, SauceApiSerialized } from "../types/sauce";
 import { sauceMapper } from "../mappers/sauce.mapper";
-import { fetchSauce } from "../services/sauces/sauceService";
-import { ApiError } from "../services/apiRequest/apiError";
-import { toErrorMessage } from "../utils/errorMessage";
+import { fetchSauce } from "../services/api/sauces/sauceService";
+import { ApiError } from "../services/api/apiRequest/apiError";
+import { toErrorMessage } from "../errors/toErrorMessage";
+import { useMarket } from "../context/marketContext";
 
 export function isBlankSauceId(id: string | undefined): boolean {
   return !id?.trim();
 }
 
-/** Returns the packaging id with the smallest numeric volume, or null when the list is empty. */
+/** Returns the packaging id with the lowest display price, or null when the list is empty. */
 export function defaultConditioningId(conditionnements: Conditioning[]): string | null {
   if (conditionnements.length === 0) return null;
-  const smallest = conditionnements.reduce((min, cond) =>
-    parseFloat(cond.volume) < parseFloat(min.volume) ? cond : min
-  );
-  return smallest.id;
+  const cheapest = conditionnements.reduce((min, cond) => (cond.prix < min.prix ? cond : min));
+  return cheapest.id;
 }
 
 export function useSauceDetailQuery(id: string | undefined) {
+  const { acceptLanguage, getStorefrontHeaders } = useMarket();
   const [sauce, setSauce] = useState<Sauce | undefined>(undefined);
   const [apiSauce, setApiSauce] = useState<SauceApiSerialized | undefined>(undefined);
   const [isLoading, setIsLoading] = useState(() => !isBlankSauceId(id));
   const [error, setError] = useState<string | undefined>(undefined);
   const [loadAttempt, setLoadAttempt] = useState(0);
+  const loadedSauceIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     const sauceId = id?.trim() ?? "";
     if (!sauceId) {
+      loadedSauceIdRef.current = null;
       setSauce(undefined);
       setApiSauce(undefined);
       setError(undefined);
@@ -35,15 +37,19 @@ export function useSauceDetailQuery(id: string | undefined) {
       return;
     }
 
+    if (loadedSauceIdRef.current !== sauceId) {
+      setSauce(undefined);
+      setApiSauce(undefined);
+      loadedSauceIdRef.current = sauceId;
+    }
+
     let cancelled = false;
     setIsLoading(true);
     setError(undefined);
-    setSauce(undefined);
-    setApiSauce(undefined);
 
     const load = async () => {
       try {
-        const { sauce: rawSauce } = await fetchSauce(sauceId);
+        const { sauce: rawSauce } = await fetchSauce(sauceId, getStorefrontHeaders());
         if (cancelled) return;
         setSauce(sauceMapper(rawSauce));
         setApiSauce(rawSauce);
@@ -67,7 +73,7 @@ export function useSauceDetailQuery(id: string | undefined) {
     return () => {
       cancelled = true;
     };
-  }, [id, loadAttempt]);
+  }, [id, loadAttempt, acceptLanguage, getStorefrontHeaders]);
 
   const retry = useCallback(() => {
     if (!isBlankSauceId(id)) {
@@ -86,11 +92,29 @@ export function useSaucePurchaseSelection(sauce: Sauce | undefined) {
 
   const [selectedCond, setSelectedCond] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
+  const previousSelectedCondRef = useRef<string | null>(null);
 
   useEffect(() => {
-    setSelectedCond(defaultCondId);
-    setQuantity(1);
-  }, [defaultCondId]);
+    if (!sauce) {
+      setSelectedCond(null);
+      return;
+    }
+
+    setSelectedCond((prev) => {
+      if (prev && sauce.conditionnements.some((c) => c.id === prev)) {
+        return prev;
+      }
+      return defaultCondId;
+    });
+  }, [defaultCondId, sauce]);
+
+  useEffect(() => {
+    if (selectedCond === previousSelectedCondRef.current) return;
+    previousSelectedCondRef.current = selectedCond;
+    if (selectedCond !== null) {
+      setQuantity(1);
+    }
+  }, [selectedCond]);
 
   const selected = useMemo(
     () => sauce?.conditionnements.find((c) => c.id === selectedCond),
