@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import * as authentication from "../../../../services/api/users/authentication";
 import * as fetchRequestModule from "../../../../services/api/apiRequest/fetchRequest";
 import { createSauce, deleteSauce, fetchSauce, fetchSauces, updateSauce } from "../../../../services/api/sauces/sauceService";
-import type { SauceApiSerialized, SauceCreateResponse } from "../../../types/sauce";
+import type { SauceApiSerialized, SauceCreateResponse } from "../../../../types/sauce";
 
 vi.mock("../../../../services/api/users/authentication", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../../../../services/api/users/authentication")>();

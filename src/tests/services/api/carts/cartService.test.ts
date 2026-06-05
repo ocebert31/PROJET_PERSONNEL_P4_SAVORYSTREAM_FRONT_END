@@ -7,7 +7,7 @@ import {
   removeCartItem,
   updateCartItemQuantity,
 } from "../../../../services/api/carts/cartService";
-import type { CartMutationResponse, CartPayload, CartShowResponse } from "../../../types/cart";
+import type { CartMutationResponse, CartPayload, CartShowResponse } from "../../../../types/cart";
 
 vi.mock("../../../../services/api/users/authentication", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../../../../services/api/users/authentication")>();
