@@ -43,14 +43,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [loadStatus, setLoadStatus] = useState<CartLoadStatus>("idle");
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  const refreshCart = useCallback(async () => {
+  const refreshCart = useCallback(async (isActive: () => boolean = () => true) => {
     setLoadStatus("loading");
     setLoadError(null);
     try {
       const { cart: next } = await fetchCart(getStorefrontHeaders());
+      if (!isActive()) return;
       setCart(next);
       setLoadStatus("ready");
     } catch (e) {
+      if (!isActive()) return;
       setCart(null);
       setLoadStatus("error");
       setLoadError(toErrorMessage(e, "Impossible de charger le panier."));
@@ -58,8 +60,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [getStorefrontHeaders]);
 
   useEffect(() => {
+    let cancelled = false;
     setCart(null);
-    void refreshCart();
+    void refreshCart(() => !cancelled);
+    return () => {
+      cancelled = true;
+    };
   }, [cartOwnerKey, acceptLanguage, refreshCart]);
 
   const addItem = useCallback(
